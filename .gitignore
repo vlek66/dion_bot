@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.tools/
+.codex/
+auth.json
+config.local.toml
+state/
+work/
+releases/
+codex/
+__pycache__/
+*.py[cod]

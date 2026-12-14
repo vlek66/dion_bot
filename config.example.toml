@@ -1,0 +1,13 @@
+data = "/state"
+work = "/work"
+releases = "/releases"
+profile_root = "/app"
+bot_project = "dion"
+candidate_ttl = 3600
+task_timeout = 1800
+
+[projects.dion]
+repo = "/projects/dion"
+ref = "main"
+# Команды задаёт оператор, не модель. Пустой список запрещает публикацию.
+checks = [["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]]

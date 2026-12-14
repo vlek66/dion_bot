@@ -1,0 +1,8 @@
+[project]
+name = "dion-bot"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Дион: персональный Telegram интерфейс Codex на NAS"
+
+[tool.ruff]
+line-length = 110

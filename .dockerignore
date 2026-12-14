@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!dion/
+!dion/*.py
+!agents/
+!agents/developer/
+!agents/developer/profile.yaml
+!agents/developer/prompt.md

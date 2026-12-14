@@ -1,0 +1,8 @@
+{
+  "role": "developer",
+  "model": "gpt-5.3-codex",
+  "reasoning": "medium",
+  "mode": "standard",
+  "prompt": "agents/developer/prompt.md",
+  "execution_policy": "isolated-workspace"
+}

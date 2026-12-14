@@ -1,0 +1,55 @@
+name: dion-bot
+x-common: &common
+  image: dion-runtime:0.1.0
+  build:
+    context: .
+    args:
+      CODEX_VERSION: ${CODEX_VERSION:-0.175.0}
+  user: "${DION_UID:?Set DION_UID locally}:${DION_GID:?Set DION_GID locally}"
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp:size=256m, /home:size=16m]
+  stop_grace_period: 20s
+  logging:
+    driver: json-file
+    options: {max-size: 5m, max-file: "2"}
+
+services:
+  bot:
+    <<: *common
+    command: [launcher]
+    environment:
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:?Set TELEGRAM_TOKEN locally}
+      TELEGRAM_USERNAME: ${TELEGRAM_USERNAME:-dion_assist_bot}
+      DION_SERVICE: bot
+    volumes:
+      - ${DION_ROOT:?Set DION_ROOT locally}/config:/config:ro
+      - ${DION_ROOT}/state:/state
+      - ${DION_ROOT}/work:/work:ro
+      - ${DION_ROOT}/projects:/projects:ro
+      - ${DION_ROOT}/releases:/releases:ro
+  worker:
+    <<: *common
+    command: [launcher]
+    environment: {DION_SERVICE: worker, CODEX_HOME: /codex, HOME: /tmp}
+    # Требует работающие непривилегированные user namespaces (проверяется probe).
+    # Не добавляйте privileged, Docker socket или sudo для обхода отказа.
+    volumes:
+      - ${DION_ROOT}/config:/config:ro
+      - ${DION_ROOT}/state:/state
+      - ${DION_ROOT}/work:/work
+      - ${DION_ROOT}/projects:/projects:ro
+      - ${DION_ROOT}/codex:/codex
+      - ${DION_ROOT}/releases:/releases:ro
+    pids_limit: 256
+    mem_limit: 2g
+  updater:
+    <<: *common
+    command: [updater]
+    volumes:
+      - ${DION_ROOT}/config:/config:ro
+      - ${DION_ROOT}/state:/state
+      - ${DION_ROOT}/projects:/projects:ro
+      - ${DION_ROOT}/releases:/releases
